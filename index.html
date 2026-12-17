@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookHUB — Browse, Buy, Sell, Issue &amp; Reader Community</title>
+  <meta name="description" content="BookHUB is your modern literary hub to browse books, buy pre-loved &amp; new editions, sell your shelves, issue library copies, and connect with readers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Layered Atmospheric Background -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-amber"></div>
+    <div class="ambient-orb orb-emerald"></div>
+    <div class="ambient-orb orb-crimson"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-grain"></div>
+    <div class="floating-bookmarks">
+      <span class="bm bm-1"></span>
+      <span class="bm bm-2"></span>
+      <span class="bm bm-3"></span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="BookHUB Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#bhGrad)" />
+            <path d="M9.5 11.5C12.2 10.4 15.3 10.8 18 12.6C20.7 10.8 23.8 10.4 26.5 11.5V24.5C23.8 23.4 20.7 23.8 18 25.5C15.3 23.8 12.2 23.4 9.5 24.5V11.5Z" stroke="#FFF9EE" stroke-width="2" stroke-linejoin="round" />
+            <path d="M18 12.6V25.5" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="bhGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E59846" />
+                <stop offset="1" stop-color="#B95C2C" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">Book<strong>HUB</strong></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#browse">Browse Books</a>
+        <a href="#buy">Buy Book</a>
+        <a href="#sell">Sell Book</a>
+        <a href="#issue">Issue Book</a>
+        <a href="#community">Community</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Switch Theme (Midnight / Parchment)" aria-label="Toggle color theme">
+          <span class="theme-icon-dark" aria-hidden="true">&#9788;</span>
+          <span class="theme-icon-light" aria-hidden="true">&#9790;</span>
+        </button>
+
+        <button class="pill-btn" id="openLedgerBtn" type="button" aria-label="Open Cart and Issued Books">
+          <span>Bag &amp; Loans</span>
+          <span class="badge-count" id="headerBadge">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Community Library &bull; Marketplace &bull; Reading Lounge
+          </div>
+          <h1>Every great story deserves a <em>second</em> reader.</h1>
+          <p class="hero-lead">
+            Discover curated editions in <strong>BookHUB</strong>. Buy beloved titles, sell books off your shelf, issue copies with an instant reader pass, and swap thoughts with fellow bookworms.
+          </p>
+          <div class="hero-cta">
+            <a href="#browse" class="btn btn-primary">Browse Catalog</a>
+            <a href="#sell" class="btn btn-glass">Sell a Book</a>
+            <a href="#issue" class="btn btn-outline">Issue a Copy</a>
+          </div>
+          <div class="hero-stats" aria-label="Platform highlights">
+            <div class="stat-item">
+              <strong id="statCatalogCount">16</strong>
+              <span>Live Titles</span>
+            </div>
+            <div class="stat-item">
+              <strong id="statIssuedCount">2</strong>
+              <span>Active Issues</span>
+            </div>
+            <div class="stat-item">
+              <strong>4.9&#9733;</strong>
+              <span>Reader Trust</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="showcase-card glass-panel">
+            <div class="showcase-header">
+              <span class="chip chip-amber">Reader's Pick</span>
+              <span class="muted-text">Available to Buy &amp; Issue</span>
+            </div>
+            <div class="showcase-book">
+              <div class="mini-cover cover-amber">
+                <span class="cover-spine"></span>
+                <div class="cover-content">
+                  <small>FICTION</small>
+                  <strong>The Shadow of the Wind</strong>
+                  <span>Carlos Ruiz Zaf&oacute;n</span>
+                </div>
+              </div>
+              <div class="showcase-meta">
+                <h3>The Shadow of the Wind</h3>
+                <p>A secret library in 1945 Barcelona pulls young Daniel into a labyrinth of forgotten authors, mystery, and literary devotion.</p>
+                <div class="showcase-prices">
+                  <div>
+                    <small>Buy Edition</small>
+                    <strong>&#8377;349</strong>
+                  </div>
+                  <div>
+                    <small>14-Day Issue</small>
+                    <strong>&#8377;49</strong>
+                  </div>
+                </div>
+                <div class="showcase-actions">
+                  <button type="button" class="btn btn-primary btn-sm" data-quick-buy="bk-1">Buy Now</button>
+                  <button type="button" class="btn btn-glass btn-sm" data-quick-issue="bk-1">Issue Copy</button>
+                </div>
+              </div>
+            </div>
+            <div class="shelf-ticker">
+              <span>&#10022; Free local hub pickup</span>
+              <span>&#10022; 14-day instant book issuing</span>
+              <span>&#10022; 0% seller listing fee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse Books Section -->
+    <section class="section" id="browse">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">01 / Explore the Shelves</span>
+            <h2>Browse Books</h2>
+            <p>Filter by genre, search by title or author, and choose whether to buy permanently or issue temporarily.</p>
+          </div>
+          <div class="search-sort-bar">
+            <label class="search-box" aria-label="Search books">
+              <span class="search-icon" aria-hidden="true">&#128269;</span>
+              <input type="search" id="searchInput" placeholder="Search title, author, or tag..." />
+            </label>
+            <select id="availabilityFilter" class="select-control" aria-label="Filter by availability">
+              <option value="all">All Modes</option>
+              <option value="buy">For Sale</option>
+              <option value="issue">Available to Issue</option>
+            </select>
+            <select id="sortSelect" class="select-control" aria-label="Sort books">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="genre-pills" id="genrePills" role="tablist" aria-label="Book genres">
+          <button type="button" class="pill active" data-genre="All">All Genres</button>
+          <button type="button" class="pill" data-genre="Fiction">Fiction</button>
+          <button type="button" class="pill" data-genre="Sci-Fi &amp; Fantasy">Sci-Fi &amp; Fantasy</button>
+          <button type="button" class="pill" data-genre="Tech &amp; Design">Tech &amp; Design</button>
+          <button type="button" class="pill" data-genre="Philosophy">Philosophy</button>
+          <button type="button" class="pill" data-genre="Self-Growth">Self-Growth</button>
+          <button type="button" class="pill" data-genre="History">History</button>
+        </div>
+
+        <div class="books-grid" id="booksGrid" aria-live="polite"></div>
+        <div class="empty-state hidden" id="browseEmpty">
+          <h3>No matching books on this shelf</h3>
+          <p>Try clearing your search filter or list your own copy in the Sell Book section below.</p>
+          <button type="button" class="btn btn-glass" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buy Book Section -->
+    <section class="section section-tinted" id="buy">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 / Own Your Favorites</span>
+            <h2>Buy Book</h2>
+            <p>Curated collector bundles and instant cart checkout for books you want to keep on your personal shelf.</p>
+          </div>
+          <span class="chip chip-emerald">Use code <strong>READ10</strong> for 10% off</span>
+        </div>
+
+        <div class="buy-layout">
+          <div class="deals-column">
+            <h3 class="sub-heading">Spotlight Editions Ready to Ship</h3>
+            <div class="spotlight-list" id="buySpotlightList"></div>
+          </div>
+
+          <aside class="cart-panel glass-panel" aria-label="Shopping Cart">
+            <div class="panel-title-row">
+              <h3>Your Purchase Bag</h3>
+              <span class="chip chip-amber" id="cartItemCountLabel">0 items</span>
+            </div>
+
+            <div class="cart-items" id="cartItemsContainer"></div>
+
+            <div class="promo-row">
+              <input type="text" id="promoInput" placeholder="Promo code (e.g. READ10)" aria-label="Promo code" />
+              <button type="button" class="btn btn-glass btn-sm" id="applyPromoBtn">Apply</button>
+            </div>
+
+            <div class="cart-summary">
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">&#8377;0</span>
+              </div>
+              <div class="summary-line">
+                <span>Discount</span>
+                <span id="cartDiscount">-&#8377;0</span>
+              </div>
+              <div class="summary-line">
+                <span>Hub Packaging</span>
+                <span id="cartShipping">&#8377;0</span>
+              </div>
+              <div class="summary-line total">
+                <span>Total</span>
+                <strong id="cartTotal">&#8377;0</strong>
+              </div>
+            </div>
+
+            <form id="checkoutForm" class="checkout-form">
+              <label>
+                <span>Recipient Name</span>
+                <input type="text" id="buyerName" required placeholder="e.g. Aarav Mehta" />
+              </label>
+              <label>
+                <span>Delivery Mode</span>
+                <select id="deliveryMode">
+                  <option value="hub">BookHUB Pickup Lounge (Free)</option>
+                  <option value="express">Doorstep Courier (&#8377;49)</option>
+                </select>
+              </label>
+              <button type="submit" class="btn btn-primary btn-full" id="checkoutBtn">Complete Purchase</button>
+            </form>
+            <div class="order-receipt hidden" id="orderReceipt"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sell Book Section -->
+    <section class="section" id="sell">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">03 / Pass Stories Forward</span>
+            <h2>Sell Book</h2>
+            <p>Turn unread shelves into reader credit. Listings appear instantly in the live BookHUB catalog.</p>
+          </div>
+        </div>
+
+        <div class="sell-layout">
+          <div class="sell-info glass-panel">
+            <h3>Why sell on BookHUB?</h3>
+            <ul class="perk-list">
+              <li>
+                <span class="perk-badge">85%</span>
+                <div>
+                  <strong>Keep More Value</strong>
+                  <p>Earn up to 85% payout in cash or 100% in BookHUB swap credits.</p>
+                </div>
+              </li>
+              <li>
+                <span class="perk-badge">24h</span>
+                <div>
+                  <strong>Dual-Mode Lending</strong>
+                  <p>Optionally allow verified members to issue your book while awaiting a buyer.</p>
+                </div>
+              </li>
+              <li>
+                <span class="perk-badge">&#10003;</span>
+                <div>
+                  <strong>Live Preview</strong>
+                  <p>Your cover card updates in real time as you type your listing details.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="live-preview-box">
+              <span class="preview-label">Live Shelf Preview</span>
+              <div class="preview-card" id="sellLivePreview">
+                <div class="mini-cover cover-emerald" id="previewCover">
+                  <span class="cover-spine"></span>
+                  <div class="cover-content">
+                    <small id="previewGenre">FICTION</small>
+                    <strong id="previewTitle">Your Book Title</strong>
+                    <span id="previewAuthor">Author Name</span>
+                  </div>
+                </div>
+                <div class="preview-details">
+                  <span class="chip chip-amber" id="previewCondition">Like New</span>
+                  <strong class="preview-price" id="previewPrice">&#8377;299</strong>
+                  <p id="previewDesc">Add a short note about edition, highlights, or why you loved reading it.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="sell-form glass-panel" id="sellBookForm">
+            <h3>Create a Book Listing</h3>
+            <div class="form-grid">
+              <label>
+                <span>Book Title *</span>
+                <input type="text" id="sellTitle" required placeholder="e.g. Atomic Habits" />
+              </label>
+              <label>
+                <span>Author *</span>
+                <input type="text" id="sellAuthor" required placeholder="e.g. James Clear" />
+              </label>
+              <label>
+                <span>Genre *</span>
+                <select id="sellGenre" required>
+                  <option value="Fiction">Fiction</option>
+                  <option value="Sci-Fi &amp; Fantasy">Sci-Fi &amp; Fantasy</option>
+                  <option value="Tech &amp; Design">Tech &amp; Design</option>
+                  <option value="Philosophy">Philosophy</option>
+                  <option value="Self-Growth">Self-Growth</option>
+                  <option value="History">History</option>
+                </select>
+              </label>
+              <label>
+                <span>Condition *</span>
+                <select id="sellCondition" required>
+                  <option value="Like New">Like New</option>
+                  <option value="Good">Good</option>
+                  <option value="Vintage Fair">Vintage Fair</option>
+                </select>
+              </label>
+              <label>
+                <span>Selling Price (INR &#8377;) *</span>
+                <input type="number" id="sellPrice" min="50" max="15000" step="1" value="299" required />
+              </label>
+              <label>
+                <span>Cover Palette</span>
+                <select id="sellColor">
+                  <option value="emerald">Forest Emerald</option>
+                  <option value="amber">Warm Amber</option>
+                  <option value="crimson">Velvet Crimson</option>
+                  <option value="indigo">Midnight Indigo</option>
+                  <option value="slate">Charcoal Slate</option>
+                </select>
+              </label>
+            </div>
+            <label class="full-width">
+              <span>Seller Note / Synopsis *</span>
+              <textarea id="sellDescription" rows="3" required placeholder="Hardcover edition, crisp pages, no annotations..."></textarea>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="sellAllowIssue" checked />
+              <span>Also allow readers to <strong>issue</strong> this copy for 14 days (&#8377;49/loan)</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">Publish Book to Catalog</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Issue Book Section -->
+    <section class="section section-tinted" id="issue">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">04 / Community Lending Library</span>
+            <h2>Issue Book</h2>
+            <p>Borrow physical or hub copies for 7, 14, or 30 days. Track active due dates and return copies with one click.</p>
+          </div>
+        </div>
+
+        <div class="issue-layout">
+          <form class="issue-form glass-panel" id="issueBookForm">
+            <h3>Issue a Library Copy</h3>
+            <label>
+              <span>Select Available Book *</span>
+              <select id="issueBookSelect" required></select>
+            </label>
+            <div class="form-grid">
+              <label>
+                <span>Reader Name *</span>
+                <input type="text" id="issueReaderName" required placeholder="e.g. Maya Lin" />
+              </label>
+              <label>
+                <span>Library Pass ID *</span>
+                <input type="text" id="issuePassId" required value="BH-2048" placeholder="BH-XXXX" />
+              </label>
+              <label>
+                <span>Issue Duration</span>
+                <select id="issueDays">
+                  <option value="7">7 Days (&#8377;30)</option>
+                  <option value="14" selected>14 Days (&#8377;49)</option>
+                  <option value="30">30 Days (&#8377;89)</option>
+                </select>
+              </label>
+              <label>
+                <span>Calculated Return Date</span>
+                <input type="text" id="issueDuePreview" readonly />
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Confirm &amp; Issue Book</button>
+          </form>
+
+          <div class="issued-ledger glass-panel">
+            <div class="panel-title-row">
+              <h3>Active Issued Books</h3>
+              <span class="chip chip-emerald" id="activeLoansChip">0 Active</span>
+            </div>
+            <div class="loans-list" id="issuedLoansList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="section" id="community">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">05 / Reader Lounge &amp; Clubs</span>
+            <h2>Community</h2>
+            <p>Join reading circles, share honest book notes, and RSVP to local BookHUB swap nights.</p>
+          </div>
+        </div>
+
+        <div class="community-layout">
+          <div class="community-feed-col">
+            <form class="composer glass-panel" id="communityForm">
+              <h3>Share a Note or Review</h3>
+              <div class="form-grid">
+                <label>
+                  <span>Your Name *</span>
+                  <input type="text" id="postAuthor" required placeholder="e.g. Elena R." />
+                </label>
+                <label>
+                  <span>Reading Circle</span>
+                  <select id="postCircle">
+                    <option value="Midnight Sci-Fi Club">Midnight Sci-Fi Club</option>
+                    <option value="Craft &amp; Design Readers">Craft &amp; Design Readers</option>
+                    <option value="Weekend Fiction Swap">Weekend Fiction Swap</option>
+                    <option value="Philosophy Salon">Philosophy Salon</option>
+                  </select>
+                </label>
+              </div>
+              <label class="full-width">
+                <span>Book Discussed</span>
+                <input type="text" id="postBookTitle" required placeholder="e.g. Dune / The Design of Everyday Things" />
+              </label>
+              <label class="full-width">
+                <span>Your Thought or Mini-Review *</span>
+                <textarea id="postContent" rows="3" required placeholder="What stayed with you after the final chapter?"></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary">Post to Community</button>
+            </form>
+
+            <div class="posts-list" id="communityPostsList"></div>
+          </div>
+
+          <aside class="community-side">
+            <div class="glass-panel side-card">
+              <h3>Upcoming Hub Meetups</h3>
+              <div class="meetup-list" id="meetupList"></div>
+            </div>
+
+            <div class="glass-panel side-card">
+              <h3>Top Reading Circles</h3>
+              <ul class="circle-list">
+                <li>
+                  <div>
+                    <strong>Midnight Sci-Fi Club</strong>
+                    <span>418 readers &bull; Reading <em>Project Hail Mary</em></span>
+                  </div>
+                  <span class="chip chip-amber">Active</span>
+                </li>
+                <li>
+                  <div>
+                    <strong>Craft &amp; Design Readers</strong>
+                    <span>275 readers &bull; Reading <em>Thinking with Type</em></span>
+                  </div>
+                  <span class="chip chip-emerald">Open</span>
+                </li>
+                <li>
+                  <div>
+                    <strong>Weekend Fiction Swap</strong>
+                    <span>610 readers &bull; Sunday Blind-Date Book Exchange</span>
+                  </div>
+                  <span class="chip chip-amber">Popular</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>BookHUB</strong>
+        <p>Built for readers who browse slowly, trade generously, and borrow widely.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#browse">Browse</a>
+        <a href="#buy">Buy</a>
+        <a href="#sell">Sell</a>
+        <a href="#issue">Issue</a>
+        <a href="#community">Community</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Book Detail Modal -->
+  <div class="modal-backdrop hidden" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
+    <div class="modal-card glass-panel">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close book details">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Slide-over Bag & Loans Drawer -->
+  <div class="drawer-backdrop hidden" id="ledgerDrawer" aria-hidden="true">
+    <div class="drawer-panel glass-panel" role="dialog" aria-modal="true" aria-label="Bag and Active Loans">
+      <div class="panel-title-row">
+        <h3>Bag &amp; Active Loans</h3>
+        <button type="button" class="modal-close" id="closeDrawerBtn" aria-label="Close drawer">&times;</button>
+      </div>
+      <div class="drawer-section">
+        <h4>Purchase Bag</h4>
+        <div id="drawerCartList"></div>
+        <a href="#buy" class="btn btn-primary btn-sm btn-full" id="drawerGoCheckout">Go to Buy &amp; Checkout</a>
+      </div>
+      <div class="drawer-section">
+        <h4>Issued Books</h4>
+        <div id="drawerLoansList"></div>
+        <a href="#issue" class="btn btn-glass btn-sm btn-full" id="drawerGoIssue">Manage Issued Books</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

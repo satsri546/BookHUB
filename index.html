@@ -1,0 +1,1712 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookHUB — Buy, Sell, Rent &amp; Reader Community</title>
+  <meta name="description" content="BookHUB is a single-page literary hub with instant view switching to explore, buy, sell with doorstep collection, issue at BookHUB Library, enroll in plans, connect with readers, and manage the catalog." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home" class="page-shell">
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-amber"></div>
+    <div class="ambient-orb orb-emerald"></div>
+    <div class="ambient-orb orb-crimson"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-grain"></div>
+    <div class="floating-bookmarks">
+      <span class="bm bm-1"></span>
+      <span class="bm bm-2"></span>
+      <span class="bm bm-3"></span>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="BookHUB Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#bhGrad)" />
+            <path d="M9.5 11.5C12.2 10.4 15.3 10.8 18 12.6C20.7 10.8 23.8 10.4 26.5 11.5V24.5C23.8 23.4 20.7 23.8 18 25.5C15.3 23.8 12.2 23.4 9.5 24.5V11.5Z" stroke="#FFF9EE" stroke-width="2" stroke-linejoin="round" />
+            <path d="M18 12.6V25.5" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="bhGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E59846" />
+                <stop offset="1" stop-color="#B95C2C" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">Book<strong>HUB</strong></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#about" data-nav="about">What is BookHUB</a>
+        <a href="#browse" data-nav="browse">Browse</a>
+        <a href="#buy" data-nav="buy">Buy</a>
+        <a href="#sell" data-nav="sell">Sell</a>
+        <a href="#rent" data-nav="rent">Rent / Issue</a>
+        <a href="#business" data-nav="business">Business</a>
+        <a href="#community" data-nav="community">Community</a>
+        <a href="#admin" data-nav="admin" class="nav-admin-link hidden" data-admin-only>Admin Panel</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Switch Theme (Midnight / Parchment)" aria-label="Toggle color theme">
+          <span class="theme-icon-dark" aria-hidden="true">&#9788;</span>
+          <span class="theme-icon-light" aria-hidden="true">&#9790;</span>
+        </button>
+
+        <a href="#login" class="pill-btn auth-nav-btn" id="headerLoginLink">Login / Sign Up</a>
+
+        <div class="user-chip hidden" id="headerUserChip">
+          <span class="user-chip-avatar" id="headerUserAvatar">R</span>
+          <span class="user-chip-name" id="headerUserName"></span>
+          <button type="button" class="user-logout-btn" id="headerLogoutBtn">Logout</button>
+        </div>
+
+        <button class="pill-btn" id="openLedgerBtn" type="button" aria-label="Open Cart and Rentals">
+          <span>Bag &amp; Loans</span>
+          <span class="badge-count" id="headerBadge">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- VIEW: home -->
+    <div class="spa-view active" data-view="home" id="view-home">
+<section class="hero section hero-home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            Community Library &bull; Marketplace &bull; Reading Lounge
+          </div>
+          <h1>Every great story deserves a <em>second</em> reader.</h1>
+          <p class="hero-lead">
+            Discover curated editions in <strong>BookHUB</strong>. Buy beloved titles, sell books off your shelf with doorstep collection, rent copies with pickup &amp; return address scheduling, and swap thoughts with fellow bookworms.
+          </p>
+          <div class="hero-cta">
+            <a href="#login?next=browse" class="btn btn-primary" data-auth-target="browse">Browse Catalog</a>
+            <a href="#login?next=sell" class="btn btn-glass" data-auth-target="sell">Sell a Book</a>
+            <a href="#login?next=rent" class="btn btn-outline" data-auth-target="rent">Rent a Copy</a>
+          </div>
+          <div class="hero-stats" aria-label="Platform highlights">
+            <div class="stat-item">
+              <strong id="statCatalogCount">16</strong>
+              <span>Live Titles</span>
+            </div>
+            <div class="stat-item">
+              <strong id="statIssuedCount">2</strong>
+              <span>Active Rentals</span>
+            </div>
+            <div class="stat-item">
+              <strong>4.9&#9733;</strong>
+              <span>Reader Trust</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="showcase-card glass-panel">
+            <div class="showcase-header">
+              <span class="chip chip-amber">Reader's Pick</span>
+              <span class="muted-text">Available to Buy &amp; Rent</span>
+            </div>
+            <div class="showcase-book">
+              <div class="mini-cover cover-amber">
+                <span class="cover-spine"></span>
+                <div class="cover-content">
+                  <small>FICTION</small>
+                  <strong>The Shadow of the Wind</strong>
+                  <span>Carlos Ruiz Zaf&oacute;n</span>
+                </div>
+              </div>
+              <div class="showcase-meta">
+                <h3>The Shadow of the Wind</h3>
+                <p>A secret library in 1945 Barcelona pulls young Daniel into a labyrinth of forgotten authors, mystery, and literary devotion.</p>
+                <div class="showcase-prices">
+                  <div>
+                    <small>Buy Edition</small>
+                    <strong>&#8377;349</strong>
+                  </div>
+                  <div>
+                    <small>14-Day Rental</small>
+                    <strong>&#8377;49</strong>
+                  </div>
+                </div>
+                <div class="showcase-actions">
+                  <button type="button" class="btn btn-primary btn-sm" data-home-buy="bk-1">Buy Now</button>
+                  <button type="button" class="btn btn-glass btn-sm" data-home-rent="bk-1">Rent Copy</button>
+                </div>
+              </div>
+            </div>
+            <div class="shelf-ticker">
+              <span>&#10022; Doorstep pickup &amp; delivery</span>
+              <span>&#10022; 7 / 14 / 30-day rentals</span>
+              <span>&#10022; 0% seller listing fee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- VIEW: about -->
+    <div class="spa-view" data-view="about" id="view-about">
+<section class="section deck-section" id="whatIsBookhub">
+      <div class="container">
+        <div class="section-head deck-page-head">
+          <div>
+            <span class="section-kicker">Interactive Presentation &bull; 9 Slides</span>
+            <h1>What is <em>BookHUB</em>?</h1>
+            <p>Explore how BookHUB connects readers, sellers, institutions, and the BookHUB Library into one circular book ecosystem. Use arrow keys, swipe, or the controls below.</p>
+          </div>
+          <div class="deck-toolbar-actions">
+            <button type="button" class="btn btn-glass btn-sm" id="deckOverviewBtn">Slide Grid</button>
+            <button type="button" class="btn btn-glass btn-sm" id="deckNotesBtn">Speaker Notes</button>
+            <button type="button" class="btn btn-glass btn-sm" id="deckAutoplayBtn">Auto-Play</button>
+            <button type="button" class="btn btn-glass btn-sm" id="deckFullscreenBtn">Fullscreen</button>
+            <button type="button" class="btn btn-primary btn-sm" id="deckPrintBtn">Print / PDF</button>
+          </div>
+        </div>
+
+        <!-- Presentation Deck Stage -->
+        <div class="deck-shell glass-panel" id="deckShell">
+          <div class="deck-progress-track" aria-hidden="true">
+            <div class="deck-progress-fill" id="deckProgressFill"></div>
+          </div>
+
+          <div class="deck-stage" id="deckStage" tabindex="0" aria-label="BookHUB model presentation slides">
+            <!-- Slide 1: Cover -->
+            <article class="deck-slide active" data-slide-index="0" data-slide-title="What is BookHUB?">
+              <div class="slide-badge-row">
+                <span class="chip chip-amber">Slide 01 / Introduction</span>
+                <span class="chip chip-emerald">Circular Book Ecosystem</span>
+              </div>
+              <div class="slide-cover-grid">
+                <div class="slide-cover-copy">
+                  <h2>Every great story deserves a <em>second</em> reader.</h2>
+                  <p class="slide-lead">
+                    <strong>BookHUB</strong> is a unified literary marketplace, lending library, and community platform where users can <strong>buy</strong>, <strong>sell</strong>, <strong>rent / issue</strong> books, enroll in <strong>business plans</strong>, and connect with fellow readers.
+                  </p>
+                  <div class="slide-pillar-row">
+                    <span class="pillar-tag">Buy Books</span>
+                    <span class="pillar-tag">Sell with Pickup</span>
+                    <span class="pillar-tag">BookHUB Library Issue</span>
+                    <span class="pillar-tag">Business Plans</span>
+                    <span class="pillar-tag">Reader Community</span>
+                  </div>
+                </div>
+                <div class="slide-cover-visual">
+                  <div class="deck-orbit-card">
+                    <div class="orbit-center">Book<strong>HUB</strong></div>
+                    <div class="orbit-item"><span>&#128218;</span><strong>Buy</strong><small>Own editions</small></div>
+                    <div class="orbit-item"><span>&#128230;</span><strong>Sell</strong><small>Doorstep pickup</small></div>
+                    <div class="orbit-item"><span>&#127963;</span><strong>Issue</strong><small>BookHUB Library</small></div>
+                    <div class="orbit-item"><span>&#127970;</span><strong>B2B</strong><small>Bulk plans</small></div>
+                  </div>
+                </div>
+              </div>
+              <div class="slide-notes-source hidden">
+                Welcome everyone. Today I am presenting BookHUB â€” a circular book commerce and lending model built to make reading affordable, sustainable, and community-driven. Instead of books sitting unread on shelves, BookHUB keeps every copy moving through buying, selling, library issuing, and institutional business plans.
+              </div>
+            </article>
+
+            <!-- Slide 2: Problem & Opportunity -->
+            <article class="deck-slide" data-slide-index="1" data-slide-title="Problem & Opportunity">
+              <div class="slide-badge-row">
+                <span class="chip chip-amber">Slide 02 / Why Now</span>
+                <span class="chip chip-crimson">Market Gap</span>
+              </div>
+              <h2>The Problem BookHUB Solves</h2>
+              <p class="slide-lead">Readers face high book prices, fragmented resale options, and idle shelves â€” while institutions struggle with affordable, rotating libraries.</p>
+              <div class="slide-cards-3">
+                <div class="slide-mini-card">
+                  <span class="slide-stat">01</span>
+                  <h3>Idle Personal Shelves</h3>
+                  <p>Most readers finish a book once and leave it collecting dust because selling locally feels slow, risky, or inconvenient without doorstep pickup.</p>
+                </div>
+                <div class="slide-mini-card">
+                  <span class="slide-stat">02</span>
+                  <h3>High Cost of Reading</h3>
+                  <p>Students and avid readers pay full retail prices for titles they may only need for a single semester, book club, or 14-day read.</p>
+                </div>
+                <div class="slide-mini-card">
+                  <span class="slide-stat">03</span>
+                  <h3>Disconnected Services</h3>
+                  <p>Buying, reselling, library issuing, and bulk institutional supply usually live on separate platforms with no unified logistics or catalog.</p>
+                </div>
+              </div>
+              <div class="slide-callout">
+                <strong>The Opportunity:</strong> Combine marketplace resale, low-cost library issuing, doorstep collection addresses, and B2B subscriptions under one roof.
+              </div>
+              <div class="slide-notes-source hidden">
+                Here is the core problem: millions of great books sit unread at home while students and readers overpay for brand-new copies. Existing platforms split buying, selling, lending, and institutional procurement. BookHUB bridges all four in one simple workflow.
+              </div>
+            </article>
+
+            <!-- Slide 3: Circular Operating Model -->
+            <article class="deck-slide" data-slide-index="2" data-slide-title="Circular Operating Model">
+              <div class="slide-badge-row">
+                <span class="chip chip-amber">Slide 03 / The Model</span>
+                <span class="chip chip-emerald">End-to-End Flow</span>
+              </div>
+              <h2>How the BookHUB Circular Model Works</h2>
+              <p class="slide-lead">Every book flows through a transparent 4-step lifecycle managed by our central catalog and <strong>BookHUB Library</strong>.</p>
+              <div class="flow-diagram">
+                <div class="flow-step">
+                  <span class="flow-num">1</span>
+                  <h3>Supply &amp; Collection</h3>
+                  <p>Users sell books with a <strong>pickup address</strong>, businesses send bulk trade-ins, and admins curate titles directly.</p>
+                </div>
+                <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+                <div class="flow-step">
+                  <span class="flow-num">2</span>
+                  <h3>Catalog &amp; Quality Hub</h3>
+                  <p>Inventory is graded (<em>Like New</em>, <em>Good</em>, <em>Vintage Fair</em>), priced for both buying &amp; renting, and listed live.</p>
+                </div>
+                <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+                <div class="flow-step">
+                  <span class="flow-num">3</span>
+                  <h3>Multi-Mode Access</h3>
+                  <p>Readers <strong>Buy</strong> (courier or library pickup), <strong>Issue</strong> from <strong>BookHUB Library</strong>, or enroll in a <strong>Business Plan</strong>.</p>
+                </div>
+                <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+                <div class="flow-step">
+                  <span class="flow-num">4</span>
+                  <h3>Return &amp; Recirculate</h3>
+                  <p>Issued copies return to BookHUB Library, stock auto-increments, and the next reader enjoys the same edition.</p>
+                </div>
+              </div>
+              <div class="slide-notes-source hidden">
+                This slide shows the complete circular lifecycle. Step 1 brings books in through doorstep seller pickups, bulk business buybacks, or curated sourcing. Step 2 grades and lists them in our live catalog. Step 3 gives readers choice â€” buy, issue, or subscribe as an organization. Step 4 circulates returned copies straight back into stock.
+              </div>
+            </article>
+
+            <!-- Slide 4: Buy & Sell Marketplace -->
+            <article class="deck-slide" data-slide-index="3" data-slide-title="Buy & Sell Marketplace">
+              <div class="slide-badge-row">
+                <span class="chip chip-amber">Slide 04 / Marketplace</span>
+                <span class="chip chip-emerald">Doorstep Logistics</span>
+              </div>
+              <h2>Buy &amp; Sell Marketplace with Collection Addresses</h2>
+              <div class="slide-cards-2">
+                <div class="slide-mini-card slide-card-accent-emerald">
+                  <span class="chip chip-emerald">For Buyers &bull; buy.html</span>
+                  <h3>Instant Checkout &amp; Flexible Delivery</h3>
+                  <ul class="slide-list">
+                    <li>Browse by genre, availability, price, and rating.</li>
+                    <li>Shared Purchase Bag synced across every page with <strong>READ10</strong> (10% off) promo support.</li>
+                    <li>Choice of <strong>Doorstep Courier (&#8377;49)</strong> with full delivery address (street, city, PIN, phone, slot, landmark) or free <strong>BookHUB Library Pickup</strong>.</li>
+                    <li>Every order generates a receipt ID (<code>BH-XXXXX</code>) and logs into the Admin dispatch queue.</li>
+                  </ul>
+                </div>
+                <div class="slide-mini-card slide-card-accent-amber">
+                  <span class="chip chip-amber">For Sellers &bull; sell.html</span>
+                  <h3>Zero Listing Fee &amp; Scheduled Pickup</h3>
+                  <ul class="slide-list">
+                    <li>Earn up to <strong>85% cash payout</strong> or <strong>100% swap credits</strong>.</li>
+                    <li>Real-time <strong>Live Shelf Preview</strong> cover updates as sellers type title, author, genre, and palette.</li>
+                    <li>Required <strong>Collection / Pickup Address</strong> captures street, city, PIN, phone, preferred slot, and landmark.</li>
+                    <li>Optional <strong>dual-mode lending</strong> lets readers rent/issue the book while awaiting a buyer.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="slide-notes-source hidden">
+                On the marketplace side, both buying and selling are built around frictionless logistics. Buyers choose between doorstep courier delivery or free BookHUB Library pickup. Sellers list in seconds with a live cover preview and schedule a doorstep collection slot right from the same form.
+              </div>
+            </article>
+
+            <!-- Slide 5: Rent & BookHUB Library Issuing -->
+            <article class="deck-slide" data-slide-index="4" data-slide-title="Library Issuing Model">
+              <div class="slide-badge-row">
+                <span class="chip chip-amber">Slide 05 / Lending Library</span>
+                <span class="chip chip-emerald">BookHUB Library</span>
+              </div>
+              <h2>Affordable Issuing via <em>BookHUB Library</em></h2>
+              <p class="slide-lead">Short-term reading stays simple and dependable because every issued book uses one verified counter: <strong>BookHUB Library</strong>.</p>
+              <div class="slide-cards-3">
+                <div class="slide-mini-card">
+                  <span class="chip chip-emerald">Quick Read</span>
+                  <h3>7-Day Pass</h3>
+                  <p class="slide-big-price">~0.65&times; <small>base fee</small></p>
+                  <p>Minimum &#8377;25. Ideal for essays, novellas, exam prep, or weekend reads.</p>
+                </div>
+                <div class="slide-mini-card slide-card-accent-amber">
+                  <span class="chip chip-amber">Standard Pass</span>
+                  <h3>14-Day Pass</h3>
+                  <p class="slide-big-price">1.0&times; <small>base fee</small></p>
+                  <p>Average &#8377;30â€“&#8377;99 per book (e.g., <em>The Shadow of the Wind</em> at &#8377;49).</p>
+                </div>
+                <div class="slide-mini-card">
+                  <span class="chip chip-emerald">Deep Read</span>
+                  <h3>30-Day Pass</h3>
+                  <p class="slide-big-price">1.8&times; <small>base fee</small></p>
+                  <p>Built for thick classics, history epics, and technical manuals.</p>
+                </div>
+              </div>
+              <div class="slide-callout">
+                <strong>Centralized Counter:</strong> Issuing records automatically bind to <strong>BookHUB Library</strong> with reader name, Library Pass ID (<code>BH-XXXX</code>), phone, preferred collection slot, and calculated return date. Returning a copy restores stock immediately.
+              </div>
+              <div class="slide-notes-source hidden">
+                For rentals and library issuing, pricing scales automatically by duration â€” 7, 14, or 30 days. Every issued copy is picked up and returned at a single trusted address: BookHUB Library. That eliminates lost books and keeps turnaround fast.
+              </div>
+            </article>
+
+            <!-- Slide 6: Business Plan & B2B -->
+            <article class="deck-slide" data-slide-index="5" data-slide-title="Business Plan & B2B">
+              <div class="slide-badge-row">
+                <span class="chip chip-amber">Slide 06 / B2B Scaling</span>
+                <span class="chip chip-emerald">Recurring Revenue</span>
+              </div>
+              <h2>BookHUB Reader &amp; Business Plans </h2>
+              <p class="slide-lead">Affordable plans starting at <strong>&#8377;399/mo for 2 rentals at a time</strong>, scaling up to schools, offices, and wholesale partners.</p>
+              <div class="slide-cards-4">
+                <div class="slide-mini-card slide-card-accent-emerald">
+                  <span class="chip chip-emerald">Readers</span>
+                  <h3>Duo Reader Pass</h3>
+                  <p class="slide-big-price">&#8377;399<small>/mo</small></p>
+                  <ul class="slide-list compact">
+                    <li><strong>2 rentals at a time</strong></li>
+                    <li>Unlimited Library swaps</li>
+                    <li>5% off buying books</li>
+                  </ul>
+                </div>
+                <div class="slide-mini-card">
+                  <span class="chip chip-emerald">Starter Team</span>
+                  <h3>Team Reading Shelf</h3>
+                  <p class="slide-big-price">&#8377;999<small>/mo</small></p>
+                  <ul class="slide-list compact">
+                    <li>Up to 25 members</li>
+                    <li>15 rotating rentals/mo</li>
+                    <li>10% off bulk buys</li>
+                  </ul>
+                </div>
+                <div class="slide-mini-card slide-card-accent-amber">
+                  <span class="chip chip-amber">Most Popular</span>
+                  <h3>Campus &amp; Institution</h3>
+                  <p class="slide-big-price">&#8377;2,999<small>/mo</small></p>
+                  <ul class="slide-list compact">
+                    <li>Up to 150 readers</li>
+                    <li>60 books + Library sync</li>
+                    <li>2&times;/week pickup slot</li>
+                  </ul>
+                </div>
+                <div class="slide-mini-card">
+                  <span class="chip chip-emerald">Partner Reseller</span>
+                  <h3>Enterprise &amp; Wholesale</h3>
+                  <p class="slide-big-price">&#8377;5,999<small>/mo</small></p>
+                  <ul class="slide-list compact">
+                    <li>200+ wholesale supply</li>
+                    <li>Dedicated manager</li>
+                    <li>GST invoicing</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="slide-notes-source hidden">
+                BookHUB plans are priced for accessibility â€” starting with the Duo Reader Pass at just â‚¹399 per month for 2 rentals at a time with unlimited swaps at BookHUB Library, and affordable Team, Campus, and Enterprise plans from â‚¹999 to â‚¹5,999 per month.
+              </div>
+            </article>
+
+            <!-- Slide 7: Revenue Streams -->
+            <article class="deck-slide" data-slide-index="6" data-slide-title="Revenue Streams">
+              <div class="slide-badge-row">
+                <span class="chip chip-amber">Slide 07 / Economics</span>
+                <span class="chip chip-emerald">5 Revenue Engines</span>
+              </div>
+              <h2>Diversified Revenue &amp; Unit Economics</h2>
+              <p class="slide-lead">A balanced mix of transactional resale, repeated rental turns on the same copy, logistics fees, and B2B subscriptions.</p>
+              <div class="revenue-chart">
+                <div class="rev-row">
+                  <div class="rev-label">
+                    <strong>B2B Business Plan Subscriptions</strong>
+                    <span>Recurring monthly tiers (&#8377;399 â€“ &#8377;5,999/mo)</span>
+                  </div>
+                  <div class="rev-bar-track"><div class="rev-bar bar-amber" style="--bar-w: 88%;"></div></div>
+                  <span class="rev-pct">35%</span>
+                </div>
+                <div class="rev-row">
+                  <div class="rev-label">
+                    <strong>Pre-Loved &amp; Curated Book Sales</strong>
+                    <span>15% marketplace margin (85% cash payout to sellers)</span>
+                  </div>
+                  <div class="rev-bar-track"><div class="rev-bar bar-emerald" style="--bar-w: 72%;"></div></div>
+                  <span class="rev-pct">28%</span>
+                </div>
+                <div class="rev-row">
+                  <div class="rev-label">
+                    <strong>Library Issuing &amp; Rental Fees</strong>
+                    <span>Multi-turn yield (&#8377;25 â€“ &#8377;178 per 7â€“30 day pass)</span>
+                  </div>
+                  <div class="rev-bar-track"><div class="rev-bar bar-amber" style="--bar-w: 58%;"></div></div>
+                  <span class="rev-pct">20%</span>
+                </div>
+                <div class="rev-row">
+                  <div class="rev-label">
+                    <strong>Bulk Wholesale &amp; Buybacks</strong>
+                    <span>High-volume institutional restocking &amp; liquidation</span>
+                  </div>
+                  <div class="rev-bar-track"><div class="rev-bar bar-emerald" style="--bar-w: 38%;"></div></div>
+                  <span class="rev-pct">12%</span>
+                </div>
+                <div class="rev-row">
+                  <div class="rev-label">
+                    <strong>Doorstep Courier Fees</strong>
+                    <span>Flat &#8377;49 fee on courier purchases (free at Library)</span>
+                  </div>
+                  <div class="rev-bar-track"><div class="rev-bar bar-crimson" style="--bar-w: 22%;"></div></div>
+                  <span class="rev-pct">5%</span>
+                </div>
+              </div>
+              <div class="slide-callout">
+                <strong>Illustrative Target Mix:</strong> Multiple revenue streams ensure profitability even while keeping individual reading prices low (e.g., 10 rentals on a single &#8377;349 book can surpass its retail price!).
+              </div>
+              <div class="slide-notes-source hidden">
+                This chart shows an illustrative revenue mix for the BookHUB model. Notice how strong B2B subscriptions and repeated rentals are: lending a single copy ten times turns one asset into recurring income while staying affordable for readers.
+              </div>
+            </article>
+
+            <!-- Slide 8: Platform Architecture & Admin Governance -->
+            <article class="deck-slide" data-slide-index="7" data-slide-title="Platform & Admin Governance">
+              <div class="slide-badge-row">
+                <span class="chip chip-amber">Slide 08 / Technology &amp; Control</span>
+                <span class="chip chip-crimson">Protected Admin</span>
+              </div>
+              <h2>Multi-Page Platform &amp; Password-Locked Admin</h2>
+              <div class="slide-cards-2">
+                <div class="slide-mini-card">
+                  <h3>Clean Multi-Page Web Architecture</h3>
+                  <ul class="slide-list compact">
+                    <li><strong>Home &amp; Auth Gate:</strong> First-page buttons route guests to <code>login.html</code> before entering the experience.</li>
+                    <li><strong>Dedicated Pages:</strong> Separate pages for <em>Browse</em>, <em>Buy</em>, <em>Sell</em>, <em>Rent / Issue</em>, <em>Business</em>, <em>Community</em>, <em>What is BookHUB</em>, and <em>Admin</em>.</li>
+                    <li><strong>Persistent State:</strong> Catalog, cart, rentals, pickups, orders, business requests, and theme stay synced across pages via <code>localStorage</code>.</li>
+                    <li><strong>Dual Themes:</strong> Midnight Library (dark) &amp; Warm Parchment (light).</li>
+                  </ul>
+                </div>
+                <div class="slide-mini-card slide-card-accent-amber">
+                  <h3>Two-Layer Admin Governance</h3>
+                  <ul class="slide-list compact">
+                    <li><strong>Account Restriction:</strong> Admin Panel link &amp; page are visible strictly to <strong><code>BookHUB Satvik</code></strong>.</li>
+                    <li><strong>Password Lock:</strong> Requires unlocking with the Admin Password (session-scoped; auto-locks on logout/tab close) plus a <em>Change Password</em> tab.</li>
+                    <li><strong>Catalog Control:</strong> Add, edit, restock, toggle rentable, or safely remove books with two-step confirmation.</li>
+                    <li><strong>4 Collection Queues:</strong> Seller Pickups, Buy Orders, Business Plans, and Issued Books (<em>BookHUB Library</em>).</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="slide-notes-source hidden">
+                Technically, BookHUB is organized as clean, dedicated webpages with zero continuous-scroll clutter. Governance is protected by a two-layer admin gate: first, only the account named BookHUB Satvik can see or access the Admin Panel; second, it requires unlocking with an admin password inside the session. Note that for live production deployment, these client-side controls would be backed by a server database and auth API.
+              </div>
+            </article>
+
+            <!-- Slide 9: Community Impact & Call to Action -->
+            <article class="deck-slide" data-slide-index="8" data-slide-title="Impact & Next Steps">
+              <div class="slide-badge-row">
+                <span class="chip chip-amber">Slide 09 / Summary</span>
+                <span class="chip chip-emerald">Ready to Explore</span>
+              </div>
+              <div class="slide-closing">
+                <h2>Community Impact &amp; Get Started</h2>
+                <p class="slide-lead">BookHUB turns individual reading into a shared local movement â€” saving money, extending the life of physical books, and bringing readers together through clubs and swap nights.</p>
+                <div class="slide-cards-3">
+                  <div class="slide-mini-card">
+                    <span class="slide-stat">&#8734;</span>
+                    <h3>Circular Sustainability</h3>
+                    <p>Every reused, resold, or re-issued book cuts paper waste and lowers the footprint of new print runs.</p>
+                  </div>
+                  <div class="slide-mini-card">
+                    <span class="slide-stat">4+</span>
+                    <h3>Active Reading Circles</h3>
+                    <p>Sci-Fi, Craft &amp; Design, Fiction Swap, and Philosophy discussions plus RSVP-based hub meetups.</p>
+                  </div>
+                  <div class="slide-mini-card">
+                    <span class="slide-stat">100%</span>
+                    <h3>Ready for Roadmap</h3>
+                    <p>Built cleanly to upgrade later with a real backend, payment gateway, live courier tracking, and ISBN scanning.</p>
+                  </div>
+                </div>
+                <div class="slide-cta-row">
+                  <a href="#browse" class="btn btn-primary">Explore Catalog</a>
+                  <a href="#sell" class="btn btn-glass">Sell a Book</a>
+                  <a href="#rent" class="btn btn-glass">Issue at BookHUB Library</a>
+                  <a href="#business" class="btn btn-outline">View Business Plans</a>
+                </div>
+              </div>
+              <div class="slide-notes-source hidden">
+                To wrap up: BookHUB is profitable, sustainable, and community-powered. The next phase after this prototype is adding a production backend, payment gateway, and courier notifications. Thank you for watching â€” feel free to jump into any page of BookHUB using the buttons right here!
+              </div>
+            </article>
+          </div>
+
+          <!-- Presenter Speaker Notes Drawer -->
+          <div class="deck-notes-panel hidden" id="deckNotesPanel" aria-live="polite">
+            <div class="deck-notes-head">
+              <strong>Speaker Notes</strong>
+              <span class="muted-text" id="deckNotesTitle">Slide 1</span>
+            </div>
+            <p id="deckNotesBody"></p>
+          </div>
+
+          <!-- Bottom Deck Controls -->
+          <div class="deck-controls">
+            <button type="button" class="btn btn-glass btn-sm" id="deckPrevBtn">&larr; Previous</button>
+            <div class="deck-dots-wrap">
+              <div class="deck-dots" id="deckDots" role="tablist" aria-label="Jump to slide"></div>
+              <span class="deck-counter" id="deckCounter">Slide 1 of 9</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="deckNextBtn">Next &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Overview Slide Grid (Toggled by "Slide Grid") -->
+        <div class="deck-overview-grid hidden" id="deckOverviewGrid" aria-label="All slides overview"></div>
+      </div>
+    </section>
+    </div>
+
+    <!-- VIEW: browse -->
+    <div class="spa-view" data-view="browse" id="view-browse">
+<section class="section" id="browse">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">01 / Explore the Shelves</span>
+            <h1>Browse Books</h1>
+            <p>Filter by genre, search by title or author, and choose whether to buy permanently or rent temporarily. <strong id="browseCountLabel"></strong></p>
+          </div>
+          <div class="search-sort-bar">
+            <label class="search-box" aria-label="Search books">
+              <span class="search-icon" aria-hidden="true">&#128269;</span>
+              <input type="search" id="searchInput" placeholder="Search title, author, or tag..." />
+            </label>
+            <select id="availabilityFilter" class="select-control" aria-label="Filter by availability">
+              <option value="all">All Modes</option>
+              <option value="buy">For Sale</option>
+              <option value="issue">Available to Rent / Issue</option>
+            </select>
+            <select id="sortSelect" class="select-control" aria-label="Sort books">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="genre-pills" id="genrePills" role="tablist" aria-label="Book genres">
+          <button type="button" class="pill active" data-genre="All">All Genres</button>
+          <button type="button" class="pill" data-genre="Fiction">Fiction</button>
+          <button type="button" class="pill" data-genre="Sci-Fi &amp; Fantasy">Sci-Fi &amp; Fantasy</button>
+          <button type="button" class="pill" data-genre="Tech &amp; Design">Tech &amp; Design</button>
+          <button type="button" class="pill" data-genre="Philosophy">Philosophy</button>
+          <button type="button" class="pill" data-genre="Self-Growth">Self-Growth</button>
+          <button type="button" class="pill" data-genre="History">History</button>
+        </div>
+
+        <div class="books-grid" id="booksGrid" aria-live="polite"></div>
+        <div class="empty-state hidden" id="browseEmpty">
+          <h3>No matching books on this shelf</h3>
+          <p>Try clearing your search filter or list your own copy on the Sell Book page.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-glass" id="resetFiltersBtn">Reset Filters</button>
+            <a href="#sell" class="btn btn-primary">Sell a Book</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- VIEW: buy -->
+    <div class="spa-view" data-view="buy" id="view-buy">
+<section class="section" id="buy">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 / Own Your Favorites</span>
+            <h1>Buy Book</h1>
+            <p>Curated collector editions and instant bag checkout for books you want to keep on your personal shelf.</p>
+          </div>
+          <span class="chip chip-emerald">Use code <strong>READ10</strong> for 10% off</span>
+        </div>
+
+        <div class="buy-layout">
+          <div class="deals-column">
+            <h3 class="sub-heading">Spotlight Editions Ready to Ship</h3>
+            <div class="spotlight-list" id="buySpotlightList"></div>
+            <div class="page-inline-cta">
+              <a href="#browse" class="btn btn-glass btn-sm">&larr; Browse Full Catalog</a>
+            </div>
+          </div>
+
+          <aside class="cart-panel glass-panel" aria-label="Shopping Cart">
+            <div class="panel-title-row">
+              <h3>Your Purchase Bag</h3>
+              <span class="chip chip-amber" id="cartItemCountLabel">0 items</span>
+            </div>
+
+            <div class="cart-items" id="cartItemsContainer"></div>
+
+            <div class="promo-row">
+              <input type="text" id="promoInput" placeholder="Promo code (e.g. READ10)" aria-label="Promo code" />
+              <button type="button" class="btn btn-glass btn-sm" id="applyPromoBtn">Apply</button>
+            </div>
+
+            <div class="cart-summary">
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">&#8377;0</span>
+              </div>
+              <div class="summary-line">
+                <span>Discount</span>
+                <span id="cartDiscount">-&#8377;0</span>
+              </div>
+              <div class="summary-line">
+                <span>Hub Packaging</span>
+                <span id="cartShipping">&#8377;0</span>
+              </div>
+              <div class="summary-line total">
+                <span>Total</span>
+                <strong id="cartTotal">&#8377;0</strong>
+              </div>
+            </div>
+
+            <form id="checkoutForm" class="checkout-form">
+              <label>
+                <span>Recipient Name *</span>
+                <input type="text" id="buyerName" required placeholder="e.g. Aarav Mehta" />
+              </label>
+              <label>
+                <span>Delivery / Collection Mode</span>
+                <select id="deliveryMode">
+                  <option value="express" selected>Doorstep Courier (&#8377;49)</option>
+                  <option value="hub">BookHUB Library Pickup (Free)</option>
+                </select>
+              </label>
+
+              <fieldset class="address-fieldset">
+                <legend>Collection / Delivery Address</legend>
+                <p class="fieldset-hint" id="buyAddressHint">Enter the address where your purchased books should be delivered.</p>
+
+                <div id="buyDoorstepFields" class="address-subgrid">
+                  <label class="full-width">
+                    <span>Full Street / House Address *</span>
+                    <textarea id="buyAddress" rows="2" required placeholder="Flat / House No., Building, Street, Area..."></textarea>
+                  </label>
+                  <div class="form-grid">
+                    <label>
+                      <span>City *</span>
+                      <input type="text" id="buyCity" required placeholder="e.g. Bengaluru" />
+                    </label>
+                    <label>
+                      <span>PIN / Postal Code *</span>
+                      <input type="text" id="buyPincode" required maxlength="10" pattern="[0-9A-Za-z\s\-]{4,10}" placeholder="e.g. 560001" />
+                    </label>
+                  </div>
+                  <label class="full-width">
+                    <span>Landmark / Delivery Notes (Optional)</span>
+                    <input type="text" id="buyLandmark" placeholder="e.g. Near Metro Station, call on arrival" />
+                  </label>
+                </div>
+
+                <div id="buyHubBox" class="library-address-box hidden">
+                  <strong>BookHUB Library</strong>
+                  <span>Pickup Counter &bull; No delivery fee</span>
+                </div>
+
+                <div class="form-grid">
+                  <label>
+                    <span>Contact Phone *</span>
+                    <input type="tel" id="buyPhone" required placeholder="e.g. +91 98765 43210" />
+                  </label>
+                  <label>
+                    <span>Preferred Slot</span>
+                    <select id="buySlot">
+                      <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                      <option value="Afternoon (12 PM - 4 PM)" selected>Afternoon (12 PM - 4 PM)</option>
+                      <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
+                    </select>
+                  </label>
+                </div>
+              </fieldset>
+
+              <button type="submit" class="btn btn-primary btn-full" id="checkoutBtn">Complete Purchase</button>
+            </form>
+            <div class="order-receipt hidden" id="orderReceipt"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- VIEW: sell -->
+    <div class="spa-view" data-view="sell" id="view-sell">
+<section class="section" id="sell">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">03 / Pass Stories Forward</span>
+            <h1>Sell Book</h1>
+            <p>Turn unread shelves into reader credit. Share your collection address and your listing appears instantly in the live BookHUB catalog.</p>
+          </div>
+        </div>
+
+        <div class="sell-layout">
+          <div class="sell-info glass-panel">
+            <h3>Why sell on BookHUB?</h3>
+            <ul class="perk-list">
+              <li>
+                <span class="perk-badge">85%</span>
+                <div>
+                  <strong>Keep More Value</strong>
+                  <p>Earn up to 85% payout in cash or 100% in BookHUB swap credits.</p>
+                </div>
+              </li>
+              <li>
+                <span class="perk-badge">24h</span>
+                <div>
+                  <strong>Doorstep Pickup</strong>
+                  <p>Enter your collection address and preferred slot so our team picks up your book directly.</p>
+                </div>
+              </li>
+              <li>
+                <span class="perk-badge">&#10003;</span>
+                <div>
+                  <strong>Live Preview</strong>
+                  <p>Your cover card updates in real time as you type your listing details.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="live-preview-box">
+              <span class="preview-label">Live Shelf Preview</span>
+              <div class="preview-card" id="sellLivePreview">
+                <div class="mini-cover cover-emerald" id="previewCover">
+                  <span class="cover-spine"></span>
+                  <div class="cover-content">
+                    <small id="previewGenre">FICTION</small>
+                    <strong id="previewTitle">Your Book Title</strong>
+                    <span id="previewAuthor">Author Name</span>
+                  </div>
+                </div>
+                <div class="preview-details">
+                  <span class="chip chip-amber" id="previewCondition">Like New</span>
+                  <strong class="preview-price" id="previewPrice">&#8377;299</strong>
+                  <p id="previewDesc">Add a short note about edition, highlights, or why you loved reading it.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="sell-form glass-panel" id="sellBookForm">
+            <h3>Create a Book Listing</h3>
+            <div class="form-grid">
+              <label>
+                <span>Book Title *</span>
+                <input type="text" id="sellTitle" required placeholder="e.g. Atomic Habits" />
+              </label>
+              <label>
+                <span>Author *</span>
+                <input type="text" id="sellAuthor" required placeholder="e.g. James Clear" />
+              </label>
+              <label>
+                <span>Genre *</span>
+                <select id="sellGenre" required>
+                  <option value="Fiction">Fiction</option>
+                  <option value="Sci-Fi &amp; Fantasy">Sci-Fi &amp; Fantasy</option>
+                  <option value="Tech &amp; Design">Tech &amp; Design</option>
+                  <option value="Philosophy">Philosophy</option>
+                  <option value="Self-Growth">Self-Growth</option>
+                  <option value="History">History</option>
+                </select>
+              </label>
+              <label>
+                <span>Condition *</span>
+                <select id="sellCondition" required>
+                  <option value="Like New">Like New</option>
+                  <option value="Good">Good</option>
+                  <option value="Vintage Fair">Vintage Fair</option>
+                </select>
+              </label>
+              <label>
+                <span>Selling Price (INR &#8377;) *</span>
+                <input type="number" id="sellPrice" min="50" max="15000" step="1" value="299" required />
+              </label>
+              <label>
+                <span>Copies to Sell *</span>
+                <input type="number" id="sellCopies" min="1" max="50" step="1" value="1" required />
+              </label>
+              <label>
+                <span>Cover Palette</span>
+                <select id="sellColor">
+                  <option value="emerald">Forest Emerald</option>
+                  <option value="amber">Warm Amber</option>
+                  <option value="crimson">Velvet Crimson</option>
+                  <option value="indigo">Midnight Indigo</option>
+                  <option value="slate">Charcoal Slate</option>
+                </select>
+              </label>
+              <label>
+                <span>Seller Name *</span>
+                <input type="text" id="sellSellerName" required placeholder="e.g. Rohan Sharma" />
+              </label>
+            </div>
+            <label class="full-width">
+              <span>Seller Note / Synopsis *</span>
+              <textarea id="sellDescription" rows="3" required placeholder="Hardcover edition, crisp pages, no annotations..."></textarea>
+            </label>
+
+            <fieldset class="address-fieldset">
+              <legend>Collection / Pickup Address</legend>
+              <p class="fieldset-hint">Our courier collects the book from this address once your listing is scheduled.</p>
+              <label class="full-width">
+                <span>Full Street / House Address *</span>
+                <textarea id="sellAddress" rows="2" required placeholder="Flat / House No., Building, Street, Area..."></textarea>
+              </label>
+              <div class="form-grid">
+                <label>
+                  <span>City *</span>
+                  <input type="text" id="sellCity" required placeholder="e.g. Bengaluru" />
+                </label>
+                <label>
+                  <span>PIN / Postal Code *</span>
+                  <input type="text" id="sellPincode" required maxlength="10" pattern="[0-9A-Za-z\s\-]{4,10}" placeholder="e.g. 560001" />
+                </label>
+                <label>
+                  <span>Contact Phone *</span>
+                  <input type="tel" id="sellPhone" required placeholder="e.g. +91 98765 43210" />
+                </label>
+                <label>
+                  <span>Preferred Collection Slot</span>
+                  <select id="sellPickupSlot">
+                    <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                    <option value="Afternoon (12 PM - 4 PM)" selected>Afternoon (12 PM - 4 PM)</option>
+                    <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
+                  </select>
+                </label>
+              </div>
+              <label class="full-width">
+                <span>Landmark / Pickup Notes (Optional)</span>
+                <input type="text" id="sellLandmark" placeholder="e.g. Near Metro Gate 2, ring bell twice" />
+              </label>
+            </fieldset>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="sellAllowIssue" checked />
+              <span>Also allow readers to <strong>rent / issue</strong> this copy for 14 days (&#8377;49/loan)</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">Publish Book &amp; Schedule Collection</button>
+            <div class="order-receipt hidden" id="sellReceipt"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- VIEW: rent -->
+    <div class="spa-view" data-view="rent" id="view-rent">
+<section class="section" id="issue">
+      <div class="container">
+        <div class="membership-banner" id="rentTierBanner">
+          <div>
+            <strong id="rentTierBannerTitle">No Active Plan â€” Pay-Per-Day Issuing</strong>
+            <p class="muted-text" id="rentTierBannerText">Issue up to <strong>2 Regular books</strong> at a time (billed per day). <strong>Premium &amp; Deluxe</strong> books require a plan (starting at &#8377;399/mo).</p>
+          </div>
+          <a href="#business" class="btn btn-primary btn-sm" id="rentUpgradeBtn">View Plans (from &#8377;399/mo)</a>
+        </div>
+
+        <div id="rentWorkspace">
+          <div class="section-head">
+          <div>
+            <span class="section-kicker">04 / Book Rentals &amp; Lending Library</span>
+            <h1>Rent &amp; Issue Book</h1>
+            <p>Rent physical copies for 7, 14, or 30 days with your delivery &amp; return collection address. Track active due dates and schedule returns anytime.</p>
+          </div>
+        </div>
+
+        <div class="issue-layout">
+          <form class="issue-form glass-panel" id="issueBookForm">
+            <h3>Rent / Issue a Copy</h3>
+            <label>
+              <span>Select Available Book *</span>
+              <select id="issueBookSelect" required></select>
+            </label>
+            <div class="form-grid">
+              <label>
+                <span>Reader Name *</span>
+                <input type="text" id="issueReaderName" required placeholder="e.g. Maya Lin" />
+              </label>
+              <label>
+                <span>Library Pass ID *</span>
+                <input type="text" id="issuePassId" required value="BH-2048" placeholder="BH-XXXX" />
+              </label>
+              <label>
+                <span>Rental Duration</span>
+                <select id="issueDays">
+                  <option value="7">7 Days (&#8377;30 base)</option>
+                  <option value="14" selected>14 Days (Book fee)</option>
+                  <option value="30">30 Days (1.8x fee)</option>
+                </select>
+              </label>
+              <label>
+                <span>Calculated Return Date</span>
+                <input type="text" id="issueDuePreview" readonly />
+              </label>
+              <label>
+                <span>Issue / Collection Point</span>
+                <input type="text" id="issueModeLabel" value="BookHUB Library" readonly />
+              </label>
+              <label>
+                <span>Estimated Rental Fee</span>
+                <input type="text" id="issueFeePreview" readonly />
+              </label>
+            </div>
+
+            <fieldset class="address-fieldset">
+              <legend>Issuing &amp; Return Address</legend>
+              <p class="fieldset-hint">All issued and rented books are collected from and returned to <strong>BookHUB Library</strong>.</p>
+              <div class="library-address-box">
+                <strong>BookHUB Library</strong>
+                <span>Official Issue &amp; Return Counter</span>
+              </div>
+              <input type="hidden" id="issueMode" value="hub" />
+              <label class="full-width">
+                <span>Collection / Issuing Address</span>
+                <input type="text" id="issueAddress" value="BookHUB Library" readonly />
+              </label>
+              <div class="form-grid">
+                <label>
+                  <span>Contact Phone *</span>
+                  <input type="tel" id="issuePhone" required placeholder="e.g. +91 98765 43210" />
+                </label>
+                <label>
+                  <span>Preferred Collection Slot</span>
+                  <select id="issueSlot">
+                    <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                    <option value="Afternoon (12 PM - 4 PM)" selected>Afternoon (12 PM - 4 PM)</option>
+                    <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
+                  </select>
+                </label>
+              </div>
+              <label class="full-width">
+                <span>Notes for Library Desk (Optional)</span>
+                <input type="text" id="issueLandmark" placeholder="e.g. Hold copy at Front Desk" />
+              </label>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-full">Confirm Issue at BookHUB Library</button>
+          </form>
+
+          <div class="issued-ledger glass-panel">
+            <div class="panel-title-row">
+              <h3>Active Rentals &amp; Issued Books</h3>
+              <span class="chip chip-emerald" id="activeLoansChip">0 Active</span>
+            </div>
+            <div class="loans-list" id="issuedLoansList"></div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- VIEW: business -->
+    <div class="spa-view" data-view="business" id="view-business">
+<section class="section" id="business">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">05 / Institutions, Teams &amp; Bulk Trade</span>
+            <h1>Business Plan</h1>
+            <p>Tailored bulk buying, shelf buybacks, and rotating rental shelves for schools, colleges, startups, and partner libraries â€” with scheduled collection right from your address.</p>
+          </div>
+          <span class="chip chip-amber">Dedicated Bulk Pickup</span>
+        </div>
+
+        <div class="membership-banner hidden" id="bizActiveBanner">
+          <div>
+            <strong>&#10003; Active Business Membership: <span id="bizActivePlanName"></span></strong>
+            <p class="muted-text">Your <strong>Regular, Premium &amp; Deluxe</strong> book issuing at <strong>BookHUB Library</strong> is unlocked.</p>
+          </div>
+          <a href="#rent" class="btn btn-primary btn-sm">Open Rent / Issue &rarr;</a>
+        </div>
+
+        <!-- Plan Tiers -->
+        <div class="plan-grid">
+          <article class="plan-card glass-panel">
+            <span class="chip chip-emerald">Individual &amp; Students</span>
+            <h3>Duo Reader Pass</h3>
+            <p class="plan-price">&#8377;399<small>/month</small></p>
+            <p class="muted-text">Ideal for solo readers who want <strong>2 rentals at a time</strong> without buying every book.</p>
+            <ul class="plan-features">
+              <li><strong>2 active rentals at a time</strong></li>
+              <li>Unlimited swaps at BookHUB Library</li>
+              <li>5% discount on buying books</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full" data-select-plan="Duo Reader Pass">Choose Duo Pass</button>
+          </article>
+
+          <article class="plan-card glass-panel">
+            <span class="chip chip-emerald">Starter Team</span>
+            <h3>Team Reading Shelf</h3>
+            <p class="plan-price">&#8377;999<small>/month</small></p>
+            <p class="muted-text">Ideal for small offices, studios, and reading clubs (up to 25 members).</p>
+            <ul class="plan-features">
+              <li>15 rotating rental books per month</li>
+              <li>10% discount on permanent bulk buys</li>
+              <li>Monthly doorstep collection &amp; swap</li>
+            </ul>
+            <button type="button" class="btn btn-glass btn-full" data-select-plan="Team Reading Shelf">Choose Starter</button>
+          </article>
+
+          <article class="plan-card plan-card-featured glass-panel">
+            <span class="chip chip-amber">Most Popular</span>
+            <h3>Campus &amp; Institution</h3>
+            <p class="plan-price">&#8377;2,999<small>/month</small></p>
+            <p class="muted-text">Built for schools, coaching centers, and college libraries (up to 150 readers).</p>
+            <ul class="plan-features">
+              <li>60 active books + BookHUB Library catalog sync</li>
+              <li>Bulk buyback &amp; shelf sell pickup service</li>
+              <li>Priority doorstep collection twice a week</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full" data-select-plan="Campus & Institution">Choose Campus</button>
+          </article>
+
+          <article class="plan-card glass-panel">
+            <span class="chip chip-emerald">Partner Reseller</span>
+            <h3>Enterprise &amp; Wholesale</h3>
+            <p class="plan-price">&#8377;5,999<small>/month</small></p>
+            <p class="muted-text">Custom wholesale sourcing, buyback payouts, and multi-address logistics.</p>
+            <ul class="plan-features">
+              <li>200+ books wholesale supply &amp; trade-ins</li>
+              <li>Dedicated pickup manager &amp; GST invoicing</li>
+              <li>Custom collection slots across branches</li>
+            </ul>
+            <button type="button" class="btn btn-glass btn-full" data-select-plan="Enterprise & Wholesale">Choose Enterprise</button>
+          </article>
+        </div>
+
+        <!-- Business Plan Request Form with Collection Address -->
+        <div class="business-layout">
+          <div class="sell-info glass-panel">
+            <h3>How Business Collection Works</h3>
+            <ul class="perk-list">
+              <li>
+                <span class="perk-badge">01</span>
+                <div>
+                  <strong>Pick Your Plan &amp; Volume</strong>
+                  <p>Select buy, sell/buyback, bulk rental, or a hybrid shelf plan for your organization.</p>
+                </div>
+              </li>
+              <li>
+                <span class="perk-badge">02</span>
+                <div>
+                  <strong>Add Collection Address</strong>
+                  <p>Provide your office, campus, or warehouse address so our logistics team knows where to deliver or collect cartons.</p>
+                </div>
+              </li>
+              <li>
+                <span class="perk-badge">03</span>
+                <div>
+                  <strong>Admin Dispatch Tracking</strong>
+                  <p>Every request is logged straight into the BookHUB Admin Panel for instant scheduling and status tracking.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <form class="sell-form glass-panel" id="businessPlanForm">
+            <h3>Enroll / Schedule Business Collection</h3>
+            <div class="form-grid">
+              <label>
+                <span>Organization / Business Name *</span>
+                <input type="text" id="bizOrgName" required placeholder="e.g. Horizon Public School" />
+              </label>
+              <label>
+                <span>Contact Person *</span>
+                <input type="text" id="bizContactName" required placeholder="e.g. Priya Deshmukh" />
+              </label>
+              <label>
+                <span>Selected Business Plan *</span>
+                <select id="bizPlanTier" required>
+                  <option value="Duo Reader Pass">Duo Reader Pass â€” 2 Rentals at a Time (&#8377;399/mo)</option>
+                  <option value="Team Reading Shelf">Team Reading Shelf (&#8377;999/mo)</option>
+                  <option value="Campus & Institution" selected>Campus &amp; Institution (&#8377;2,999/mo)</option>
+                  <option value="Enterprise & Wholesale">Enterprise &amp; Wholesale (&#8377;5,999/mo)</option>
+                </select>
+              </label>
+              <label>
+                <span>Service Type *</span>
+                <select id="bizServiceType" required>
+                  <option value="Bulk Buy & Supply">Bulk Buy &amp; Supply</option>
+                  <option value="Bulk Sell / Buyback">Bulk Sell / Buyback</option>
+                  <option value="Rotating Rental Shelf">Rotating Rental Shelf</option>
+                  <option value="Hybrid (Buy + Sell + Rent)">Hybrid (Buy + Sell + Rent)</option>
+                </select>
+              </label>
+              <label>
+                <span>Estimated Book Quantity *</span>
+                <input type="number" id="bizQty" min="1" max="10000" step="1" value="2" required />
+              </label>
+              <label>
+                <span>Business Email *</span>
+                <input type="email" id="bizEmail" required placeholder="e.g. library@organization.com" />
+              </label>
+            </div>
+
+            <fieldset class="address-fieldset">
+              <legend>Business Collection / Pickup Address</legend>
+              <p class="fieldset-hint">Our team will coordinate bulk book delivery or collection from this business address.</p>
+              <label class="full-width">
+                <span>Full Office / Campus / Street Address *</span>
+                <textarea id="bizAddress" rows="2" required placeholder="Building / Wing, Street, Industrial Area or Campus Gate..."></textarea>
+              </label>
+              <div class="form-grid">
+                <label>
+                  <span>City *</span>
+                  <input type="text" id="bizCity" required placeholder="e.g. Pune" />
+                </label>
+                <label>
+                  <span>PIN / Postal Code *</span>
+                  <input type="text" id="bizPincode" required maxlength="10" pattern="[0-9A-Za-z\s\-]{4,10}" placeholder="e.g. 411001" />
+                </label>
+                <label>
+                  <span>Contact Phone *</span>
+                  <input type="tel" id="bizPhone" required placeholder="e.g. +91 98230 11223" />
+                </label>
+                <label>
+                  <span>Preferred Collection Slot</span>
+                  <select id="bizSlot">
+                    <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                    <option value="Afternoon (12 PM - 4 PM)" selected>Afternoon (12 PM - 4 PM)</option>
+                    <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
+                  </select>
+                </label>
+              </div>
+              <label class="full-width">
+                <span>Landmark / Loading Gate Notes (Optional)</span>
+                <input type="text" id="bizLandmark" placeholder="e.g. Gate 3, Reception Desk" />
+              </label>
+            </fieldset>
+
+            <label class="full-width">
+              <span>Additional Requirements (Optional)</span>
+              <textarea id="bizNotes" rows="2" placeholder="Genres needed, billing cycle, or shelf count..."></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-full">Submit Business Plan &amp; Collection Address</button>
+            <div class="order-receipt hidden" id="bizReceipt"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- VIEW: community -->
+    <div class="spa-view" data-view="community" id="view-community">
+<section class="section" id="community">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">05 / Reader Lounge &amp; Clubs</span>
+            <h1>Community</h1>
+            <p>Join reading circles, share honest book notes, and RSVP to local BookHUB swap nights.</p>
+          </div>
+        </div>
+
+        <div class="community-layout">
+          <div class="community-feed-col">
+            <form class="composer glass-panel" id="communityForm">
+              <h3>Share a Note or Review</h3>
+              <div class="form-grid">
+                <label>
+                  <span>Your Name *</span>
+                  <input type="text" id="postAuthor" required placeholder="e.g. Elena R." />
+                </label>
+                <label>
+                  <span>Reading Circle</span>
+                  <select id="postCircle">
+                    <option value="Midnight Sci-Fi Club">Midnight Sci-Fi Club</option>
+                    <option value="Craft &amp; Design Readers">Craft &amp; Design Readers</option>
+                    <option value="Weekend Fiction Swap">Weekend Fiction Swap</option>
+                    <option value="Philosophy Salon">Philosophy Salon</option>
+                  </select>
+                </label>
+              </div>
+              <label class="full-width">
+                <span>Book Discussed</span>
+                <input type="text" id="postBookTitle" required placeholder="e.g. Dune / The Design of Everyday Things" />
+              </label>
+              <label class="full-width">
+                <span>Your Thought or Mini-Review *</span>
+                <textarea id="postContent" rows="3" required placeholder="What stayed with you after the final chapter?"></textarea>
+              </label>
+              <button type="submit" class="btn btn-primary">Post to Community</button>
+            </form>
+
+            <div class="posts-list" id="communityPostsList"></div>
+          </div>
+
+          <aside class="community-side">
+            <div class="glass-panel side-card">
+              <h3>Upcoming Hub Meetups</h3>
+              <div class="meetup-list" id="meetupList"></div>
+            </div>
+
+            <div class="glass-panel side-card">
+              <h3>Top Reading Circles</h3>
+              <ul class="circle-list">
+                <li>
+                  <div>
+                    <strong>Midnight Sci-Fi Club</strong>
+                    <span>418 readers &bull; Reading <em>Project Hail Mary</em></span>
+                  </div>
+                  <span class="chip chip-amber">Active</span>
+                </li>
+                <li>
+                  <div>
+                    <strong>Craft &amp; Design Readers</strong>
+                    <span>275 readers &bull; Reading <em>Thinking with Type</em></span>
+                  </div>
+                  <span class="chip chip-emerald">Open</span>
+                </li>
+                <li>
+                  <div>
+                    <strong>Weekend Fiction Swap</strong>
+                    <span>610 readers &bull; Sunday Blind-Date Book Exchange</span>
+                  </div>
+                  <span class="chip chip-amber">Popular</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- VIEW: login -->
+    <div class="spa-view" data-view="login" id="view-login">
+<section class="section auth-section">
+      <div class="container auth-wrapper">
+        <div class="auth-card glass-panel">
+          <div class="auth-head">
+            <span class="section-kicker">Reader Account</span>
+            <h1>Welcome to <em>BookHUB</em></h1>
+            <p id="authRedirectNotice">Log in or create a free account to browse the catalog, sell books from your doorstep, and schedule rentals.</p>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="pill active" role="tab" aria-selected="true" id="authTabLogin" data-auth-tab="login">Login</button>
+            <button type="button" class="pill" role="tab" aria-selected="false" id="authTabSignup" data-auth-tab="signup">Sign Up</button>
+          </div>
+
+          <!-- Login Form -->
+          <form class="auth-form" id="loginForm">
+            <label>
+              <span>Email Address *</span>
+              <input type="email" id="loginEmail" required placeholder="e.g. reader@bookhub.in" autocomplete="email" />
+            </label>
+            <label>
+              <span>Password *</span>
+              <input type="password" id="loginPassword" required minlength="4" placeholder="Enter your password" autocomplete="current-password" />
+            </label>
+            <p class="auth-error hidden" id="loginError" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-full">Login to BookHUB</button>
+            <p class="auth-switch">
+              New to BookHUB?
+              <button type="button" class="link-btn" data-auth-tab="signup">Create an account</button>
+            </p>
+          </form>
+
+          <!-- Sign Up Form -->
+          <form class="auth-form hidden" id="signupForm">
+            <label>
+              <span>Full Name *</span>
+              <input type="text" id="signupName" required placeholder="e.g. Aarav Mehta" autocomplete="name" />
+            </label>
+            <label>
+              <span>Email Address *</span>
+              <input type="email" id="signupEmail" required placeholder="e.g. aarav@example.com" autocomplete="email" />
+            </label>
+            <label>
+              <span>Password *</span>
+              <input type="password" id="signupPassword" required minlength="4" placeholder="At least 4 characters" autocomplete="new-password" />
+            </label>
+            <p class="auth-error hidden" id="signupError" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-full">Create Account &amp; Continue</button>
+            <p class="auth-switch">
+              Already have an account?
+              <button type="button" class="link-btn" data-auth-tab="login">Login here</button>
+            </p>
+          </form>
+
+          <div class="auth-footnote">
+            <span>Local demo accounts are stored safely in this browser's <code>localStorage</code>.</span>
+            <a href="#home" class="link-muted">&larr; Back to Home</a>
+          </div>
+        </div>
+
+        <aside class="auth-side glass-panel">
+          <h3>Why join BookHUB?</h3>
+          <ul class="perk-list">
+            <li>
+              <span class="perk-badge">01</span>
+              <div>
+                <strong>Buy &amp; Collect</strong>
+                <p>Save your purchase bag across pages and checkout with promo code <strong>READ10</strong>.</p>
+              </div>
+            </li>
+            <li>
+              <span class="perk-badge">02</span>
+              <div>
+                <strong>Doorstep Collection</strong>
+                <p>Schedule pickup addresses directly when selling your books or renting copies.</p>
+              </div>
+            </li>
+            <li>
+              <span class="perk-badge">03</span>
+              <div>
+                <strong>Reader Community</strong>
+                <p>Post book notes, join reading circles, and RSVP to local swap meetups.</p>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+    </div>
+
+    <!-- VIEW: admin -->
+    <div class="spa-view" data-view="admin" id="view-admin">
+<section class="section" id="admin">
+      <div class="container">
+        <!-- Access Restricted State (Shown to anyone other than BookHUB Satvik) -->
+        <div class="gate-card glass-panel" id="adminAccessDenied">
+          <span class="chip chip-crimson">Restricted Access</span>
+          <h1>Admin Panel is locked</h1>
+          <p id="adminDeniedText">This page is only visible and accessible to <strong>BookHUB Satvik</strong>. Please log in with that account to continue.</p>
+          <div class="gate-actions">
+            <a href="#login?next=admin" class="btn btn-primary">Go to Login / Sign Up</a>
+            <a href="#home" class="btn btn-glass">Return to Home</a>
+          </div>
+        </div>
+
+        <!-- Password Lock Screen (Shown to BookHUB Satvik until unlocked) -->
+        <div class="gate-card glass-panel hidden" id="adminPasswordGate">
+          <span class="chip chip-amber">&#128274; Password Protected</span>
+          <h1>Unlock Admin Panel</h1>
+          <p>Welcome, <strong>BookHUB Satvik</strong>. Enter your admin password to manage books and view collection addresses.</p>
+          <form class="admin-lock-form" id="adminUnlockForm">
+            <label class="password-field">
+              <span>Admin Password *</span>
+              <div class="password-input-row">
+                <input type="password" id="adminPasswordInput" required placeholder="Enter admin password" autocomplete="current-password" />
+                <button type="button" class="btn btn-glass btn-sm" id="toggleAdminPassBtn">Show</button>
+              </div>
+            </label>
+            <p class="auth-error hidden" id="adminPasswordError" role="alert"></p>
+            <div class="gate-actions">
+              <button type="submit" class="btn btn-primary">Unlock Admin Panel</button>
+              <a href="#home" class="btn btn-glass">Return to Home</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- Authorized Admin Workspace (Hidden by default until verified & unlocked) -->
+        <div class="hidden" id="adminWorkspace">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">06 / Catalog Control Center</span>
+              <h1>Admin Panel</h1>
+              <p>Add new books, edit stock and pricing, remove titles from the live catalog, and review collection addresses for selling, buying, business plans, and library issues.</p>
+            </div>
+            <div class="admin-head-actions">
+              <span class="chip chip-amber">Signed in as BookHUB Satvik</span>
+              <button type="button" class="btn btn-glass btn-sm" id="adminLockBtn">&#128274; Lock Panel</button>
+              <button type="button" class="btn btn-outline btn-sm" id="adminResetDataBtn">Reset Demo Data</button>
+            </div>
+          </div>
+
+          <div class="admin-kpi-grid admin-kpi-grid-6" aria-label="Admin overview metrics">
+            <div class="kpi-card glass-panel">
+              <span class="kpi-label">Catalog Titles</span>
+              <strong id="adminKpiTitles">0</strong>
+            </div>
+            <div class="kpi-card glass-panel">
+              <span class="kpi-label">Copies in Stock</span>
+              <strong id="adminKpiCopies">0</strong>
+            </div>
+            <div class="kpi-card glass-panel">
+              <span class="kpi-label">Issued Books</span>
+              <strong id="adminKpiLoans">0</strong>
+            </div>
+            <div class="kpi-card glass-panel">
+              <span class="kpi-label">Buy Orders</span>
+              <strong id="adminKpiOrders">0</strong>
+            </div>
+            <div class="kpi-card glass-panel">
+              <span class="kpi-label">Seller Pickups</span>
+              <strong id="adminKpiPickups">0</strong>
+            </div>
+            <div class="kpi-card glass-panel">
+              <span class="kpi-label">Business Plans</span>
+              <strong id="adminKpiBusiness">0</strong>
+            </div>
+          </div>
+
+          <div class="admin-tabs" role="tablist" aria-label="Admin Panel Sections">
+            <button type="button" class="pill active" role="tab" aria-selected="true" data-admin-tab="catalog">Catalog Manager</button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-admin-tab="collections">Collection Addresses</button>
+            <button type="button" class="pill" role="tab" aria-selected="false" data-admin-tab="security">Security / Password</button>
+          </div>
+
+          <div class="admin-tab-panel" id="adminTabCatalog">
+            <div class="admin-catalog-layout">
+              <form class="admin-form glass-panel" id="adminBookForm">
+                <div class="panel-title-row">
+                  <h3 id="adminFormTitle">Add New Book</h3>
+                  <span class="chip chip-emerald" id="adminFormModeChip">Create Mode</span>
+                </div>
+                <input type="hidden" id="adminEditBookId" value="" />
+                <div class="form-grid">
+                  <label>
+                    <span>Book Title *</span>
+                    <input type="text" id="adminTitle" required placeholder="e.g. Deep Work" />
+                  </label>
+                  <label>
+                    <span>Author *</span>
+                    <input type="text" id="adminAuthor" required placeholder="e.g. Cal Newport" />
+                  </label>
+                  <label>
+                    <span>Genre *</span>
+                    <select id="adminGenre" required>
+                      <option value="Fiction">Fiction</option>
+                      <option value="Sci-Fi &amp; Fantasy">Sci-Fi &amp; Fantasy</option>
+                      <option value="Tech &amp; Design">Tech &amp; Design</option>
+                      <option value="Philosophy">Philosophy</option>
+                      <option value="Self-Growth">Self-Growth</option>
+                      <option value="History">History</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Book Tier *</span>
+                    <select id="adminTier" required>
+                      <option value="regular">Regular (Per-day eligible)</option>
+                      <option value="premium">Premium (Plan required)</option>
+                      <option value="deluxe">Deluxe (Plan required)</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Condition *</span>
+                    <select id="adminCondition" required>
+                      <option value="Like New">Like New</option>
+                      <option value="Good">Good</option>
+                      <option value="Vintage Fair">Vintage Fair</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Buy Price (INR &#8377;) *</span>
+                    <input type="number" id="adminPrice" min="1" max="50000" step="1" value="399" required />
+                  </label>
+                  <label>
+                    <span>14-Day Rental Fee (&#8377;) *</span>
+                    <input type="number" id="adminIssueFee" min="0" max="5000" step="1" value="49" required />
+                  </label>
+                  <label>
+                    <span>Copies in Stock *</span>
+                    <input type="number" id="adminCopies" min="0" max="999" step="1" value="3" required />
+                  </label>
+                  <label>
+                    <span>Published Year</span>
+                    <input type="number" id="adminYear" min="100" max="2030" step="1" value="2024" />
+                  </label>
+                  <label>
+                    <span>Cover Palette</span>
+                    <select id="adminColor">
+                      <option value="amber">Warm Amber</option>
+                      <option value="emerald">Forest Emerald</option>
+                      <option value="crimson">Velvet Crimson</option>
+                      <option value="indigo">Midnight Indigo</option>
+                      <option value="slate">Charcoal Slate</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Seller / Source</span>
+                    <input type="text" id="adminSeller" value="BookHUB Curated" placeholder="BookHUB Curated" />
+                  </label>
+                </div>
+                <label class="full-width">
+                  <span>Synopsis / Description *</span>
+                  <textarea id="adminDescription" rows="3" required placeholder="Short summary shown on the catalog card and modal..."></textarea>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="adminAllowIssue" checked />
+                  <span>Allow users to <strong>rent / issue</strong> this book</span>
+                </label>
+                <div class="admin-form-buttons">
+                  <button type="submit" class="btn btn-primary" id="adminSubmitBtn">Add Book to Catalog</button>
+                  <button type="button" class="btn btn-glass hidden" id="adminCancelEditBtn">Cancel Edit</button>
+                </div>
+              </form>
+
+              <div class="admin-table-card glass-panel">
+                <div class="admin-table-toolbar">
+                  <div>
+                    <h3>Manage Books</h3>
+                    <p class="muted-text" id="adminTableCountLabel">Showing 0 books</p>
+                  </div>
+                  <label class="search-box admin-search-box" aria-label="Search admin catalog">
+                    <span class="search-icon" aria-hidden="true">&#128269;</span>
+                    <input type="search" id="adminSearchInput" placeholder="Filter by title, author, seller..." />
+                  </label>
+                </div>
+
+                <div class="table-scroll">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Book</th>
+                        <th>Buy / Rent</th>
+                        <th>Stock</th>
+                        <th>Rentable</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminCatalogBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-tab-panel hidden" id="adminTabCollections">
+            <div class="admin-collections-grid">
+              <div class="glass-panel admin-list-card">
+                <div class="panel-title-row">
+                  <h3>Seller Pickup Requests</h3>
+                  <span class="chip chip-amber" id="adminPickupsBadge">0 Scheduled</span>
+                </div>
+                <div class="admin-record-list" id="adminPickupsList"></div>
+              </div>
+
+              <div class="glass-panel admin-list-card">
+                <div class="panel-title-row">
+                  <h3>Buy Orders &amp; Delivery Addresses</h3>
+                  <span class="chip chip-emerald" id="adminOrdersBadge">0 Orders</span>
+                </div>
+                <div class="admin-record-list" id="adminOrdersList"></div>
+              </div>
+
+              <div class="glass-panel admin-list-card">
+                <div class="panel-title-row">
+                  <h3>Business Plan Collections</h3>
+                  <span class="chip chip-amber" id="adminBusinessBadge">0 Requests</span>
+                </div>
+                <div class="admin-record-list" id="adminBusinessList"></div>
+              </div>
+
+              <div class="glass-panel admin-list-card">
+                <div class="panel-title-row">
+                  <h3>Issued Books (BookHUB Library)</h3>
+                  <span class="chip chip-emerald" id="adminLoansBadge">0 Active</span>
+                </div>
+                <div class="admin-record-list" id="adminLoansList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-tab-panel hidden" id="adminTabSecurity">
+            <form class="admin-security-card glass-panel" id="adminChangePassForm">
+              <div class="panel-title-row">
+                <h3>Change Admin Panel Password</h3>
+                <span class="chip chip-amber">Protected</span>
+              </div>
+              <p class="muted-text">Update the password required to unlock the Admin Panel. Locking the panel or closing this tab will ask for this password again.</p>
+              <label>
+                <span>Current Password *</span>
+                <input type="password" id="adminCurrentPass" required placeholder="Enter current admin password" autocomplete="current-password" />
+              </label>
+              <div class="form-grid">
+                <label>
+                  <span>New Password *</span>
+                  <input type="password" id="adminNewPass" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password" />
+                </label>
+                <label>
+                  <span>Confirm New Password *</span>
+                  <input type="password" id="adminConfirmPass" required minlength="6" placeholder="Re-enter new password" autocomplete="new-password" />
+                </label>
+              </div>
+              <p class="auth-error hidden" id="adminPassChangeError" role="alert"></p>
+              <p class="order-receipt hidden" id="adminPassChangeSuccess"></p>
+              <div class="admin-form-buttons">
+                <button type="submit" class="btn btn-primary">Save New Password</button>
+                <button type="button" class="btn btn-glass" id="adminLockNowBtn">&#128274; Lock Panel Now</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>BookHUB</strong>
+        <p>Built for readers who browse slowly, trade generously, and borrow widely.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">What is BookHUB</a>
+        <a href="#browse">Browse</a>
+        <a href="#buy">Buy</a>
+        <a href="#sell">Sell</a>
+        <a href="#rent">Rent / Issue</a>
+        <a href="#business">Business</a>
+        <a href="#community">Community</a>
+        <a href="#admin" class="hidden" data-admin-only>Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
+    <div class="modal-card glass-panel">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close book details">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop hidden" id="ledgerDrawer" aria-hidden="true">
+    <div class="drawer-panel glass-panel" role="dialog" aria-modal="true" aria-label="Bag and Active Rentals">
+      <div class="panel-title-row">
+        <h3>Bag &amp; Active Loans</h3>
+        <button type="button" class="modal-close" id="closeDrawerBtn" aria-label="Close drawer">&times;</button>
+      </div>
+      <div class="drawer-section">
+        <h4>Purchase Bag</h4>
+        <div id="drawerCartList"></div>
+        <a href="#buy" class="btn btn-primary btn-sm btn-full" id="drawerGoCheckout">Go to Buy &amp; Checkout</a>
+      </div>
+      <div class="drawer-section">
+        <h4>Active Rentals</h4>
+        <div id="drawerLoansList"></div>
+        <a href="#rent" class="btn btn-glass btn-sm btn-full" id="drawerGoIssue">Manage Rentals &amp; Loans</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
